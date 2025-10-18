@@ -1,0 +1,41 @@
+body{
+    background-image: url(background.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+#bird{
+    width: 1000px;
+    height: 1000px;
+    position: relative;
+    left: -20%;
+
+    background-image: url(flappy-bird.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    transform: scale(7.5%, 7.5%)
+}
+#start{
+    width: 100px; height: 100px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+
+    background: oklch(96.94% 0.0668 107.617);
+    border: none;
+    border-radius: 40%;
+    font-weight: 1000;
+    font-size: 18pt;
+    text-align: center;
+    color: #1b4150;
+}
+#start:hover{
+    zoom: 1.2;
+    box-shadow: 0px 0px 20px oklch(96.94% 0.0668 107.617);
+}
