@@ -1,6 +1,6 @@
 const bird = document.getElementById("bird");
 const button = document.getElementById("start");
-window.addEventListener("keydown", jump);
+document.addEventListener("keydown", jump);
 
 let height = 0;
 let bestScore;
@@ -65,6 +65,9 @@ function startGame(){
     if(canStart){
     canStart = false;
     fall();
+    /* setTimeout(newTower, 1000);
+    setTimeout(moveTowers, 2000); */
+    document.addEventListener("keydown", jump);
     button.style.display = "none";
     document.getElementById("score").style.display = "none";
     document.getElementById("hiddenScore1").style.display = "block";
@@ -75,7 +78,7 @@ function startGame(){
 
 const towerStructure = 
         `
-        <div id="tower">
+        <div class="tower">
             <div class="upper"></div>
             <div class="middle"></div>
             <div class="lower"></div>
@@ -83,7 +86,6 @@ const towerStructure =
         `
 
 
-//teteje: 78%; alja: 22%
 let tower = 78;
 function negate(){
     tower *= -1;
@@ -98,11 +100,30 @@ tower = random;
 negate();};
 
 
-setInterval(newTower, 2000);
-setTimeour(moveTowers, 1000);
-function newTower(){};
+
+/* function newTower(){
+    document.querySelector("body").innerHTML += towerStructure;
+    generateRandom();
+    const lastTower = document.querySelector("body").lastChild;
+    lastTower.style.top = tower;
+    setTimeout(newTower, 2000);
+}; */
+
+
+
+/* function getTowers(){
+    const towers = document.querySelectorAll(".tower");
+    return towers;
+}
 
 function moveTowers(){
-    
+    const towers = getTowers();
+    towers.forEach((el) => {
+        const current = parseInt(el.style.right, 10) || 0;
+        el.style.right = (current + 300) + "px";
+    });
+
+
     setTimeout(moveTowers, 2000);
-};
+
+}; */

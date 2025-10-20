@@ -90,7 +90,7 @@ body{
     font-weight: 700;
 }
 
-#tower{
+.tower{
     width: 150px;
     height: 400vh;
     display: grid;
