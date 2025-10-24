@@ -1,19 +1,18 @@
 const bird = document.getElementById("bird");
 const button = document.getElementById("start");
 document.addEventListener("keydown", jump);
+document.addEventListener("click", jump);
 
 let height = 0;
 let bestScore;
 let score = 0;
 let canStart = true;
 
-if(bestScore === undefined){
+if (localStorage.getItem("bestScore") === null) {
     localStorage.setItem("bestScore", 0);
-    bestScore = localStorage.getItem("bestScore");
 }
-else{
-    bestScore = localStorage.getItem("bestScore");
-}
+bestScore = localStorage.getItem("bestScore");
+
 
 function fall(){
     if (!canStart){
@@ -48,17 +47,17 @@ let fallInterval;
 
 function startGame(){
     if(canStart){
-    canStart = false;
-    //newTowers = setInterval(newTower, 1000);
-    //moveTower = setInterval(moveTowers, 2000);
+    setTimeout(()=>{canStart = false;}, 1)
+    newTower();
+    newTowers = setInterval(newTower, 3000);
+    moveTower = setInterval(moveTowers, 30);
     fallInterval = setInterval(fall, 10);
-    bird.addEventListener("keydown", jump);
     button.style.display = "none";
     document.getElementById("score").style.display = "none";
     document.getElementById("hiddenScore1").style.display = "block";
     document.getElementById("hiddenScore2").style.display = "block";
-}
-}
+    update();
+}}
 
 function gameOver(){
     clearInterval(newTowers);
@@ -80,7 +79,17 @@ function gameOver(){
     document.getElementById("score").style.display = "flex";
     document.getElementById("hiddenScore1").style.display = "none";
     document.getElementById("hiddenScore2").style.display = "none";
+    removeTowers();
 };
+
+function removeTowers() {
+  document.querySelectorAll('.tower').forEach(el => el.remove());
+}
+
+
+
+
+
 function refreshHeight(){
     if (bird) {
         bird.style.top = `${height}px`;
@@ -90,38 +99,26 @@ refreshHeight();
 
 
 
+function newTower(){
+    const theNewTower = document.createElement("div");
+    theNewTower.classList.add("tower");
+    theNewTower.innerHTML ='<div class="upper"></div><div class="middle"></div><div class="lower"></div>';
+    theNewTower.style.zIndex = 2;
 
-
-
-const towerStructure = 
-        `
-        <div class="tower">
-            <div class="upper"></div>
-            <div class="middle"></div>
-            <div class="lower"></div>
-        </div>
-        `
-
-/*
-let tower = 78;
-function negate(){
-    tower *= -1;
+    theNewTower.style.top = `${generateRandom()}%`;
+    
+    document.body.append(theNewTower);
 }
-negate();
 
+
+// legteteje: -78%
+// legalja: -22%
 
 
 function generateRandom(){
 let random = Math.floor(Math.random()*56)+22;
-tower = random;
-negate();};
+return (random * -1);};
 
-
-
-function newTower(){
-    document.querySelector("body").innerHTML += towerStructure;
-    generateRandom();
-};
 
 
 
@@ -130,13 +127,50 @@ const towers = function getTowers(){
     return towers;
 }
 
-function moveTowers(){
-    const towers = towers();
-    towers.forEach((el) => {
-        const current = parseInt(el.style.right, 10) || 0;
-        el.style.right = (current + 300) + "px";
+function moveTowers() {
+    const towers = document.querySelectorAll(".tower");
+  towers.forEach(tower => {
+    const currentRight = parseFloat(getComputedStyle(tower).right) || 0;
+    tower.style.right = (currentRight + 8) + 'px';
+  });
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) {
+      gameOver();
+    }
+  });
+}, {});
+
+observer.observe(bird);
+
+
+function checkCollision() {
+    const birdRect = bird.getBoundingClientRect();
+    const towers = document.querySelectorAll('.tower');
+
+    towers.forEach(tower => {
+        const upperRect = tower.querySelector('.upper').getBoundingClientRect();
+        const middleRect = tower.querySelector('.middle').getBoundingClientRect();
+        const lowerRect = tower.querySelector('.lower').getBoundingClientRect();
+
+        if (rectIntersect(birdRect, upperRect) || rectIntersect(birdRect, lowerRect)) {
+            setTimeout(gameOver, 100);
+        }
+
+        if (rectIntersect(birdRect, middleRect)) {
+            score++;
+            document.getElementById("hiddenScore1").textContent = score;
+        }
     });
+}
 
+function rectIntersect(r1, r2) {
+    return !(r2.left > r1.right || 
+             r2.right < r1.left || 
+             r2.top > r1.bottom ||
+             r2.bottom < r1.top);
+}
 
-
-};*/
+setInterval(checkCollision, 10);

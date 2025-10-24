@@ -82,6 +82,7 @@ body{
     height: 100px;
     position: absolute;
     top: 20px;
+    z-index: 100;
 }
 .hiddenScoreCim, .hiddenScorePoints{
     text-align: center;
@@ -91,15 +92,14 @@ body{
 }
 
 .tower{
-    width: 150px;
-    height: 400vh;
+    width: 75px;
+    height: 200vh;
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 2fr 1fr 2fr;
     position: absolute;
-    zoom: .5;
 
-    right: 100px;
+    right: 0px;
     top: -78%;
 }
 
