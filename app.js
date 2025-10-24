@@ -4,17 +4,20 @@ document.addEventListener("keydown", jump);
 document.addEventListener("click", jump);
 
 let height = 0;
-let bestScore;
+let bestScore = 0;
 let score = 0;
 let canStart = true;
 
 if (localStorage.getItem("bestScore") === null) {
-    localStorage.setItem("bestScore", 0);
+    localStorage.setItem("bestScore", "0");
 }
-bestScore = localStorage.getItem("bestScore");
+
 function getBestScore(){
-    bestScore = localStorage.getItem("bestScore");
-};getBestScore();
+    bestScore = parseInt(localStorage.getItem("bestScore") || "0", 10);
+    if (isNaN(bestScore)) bestScore = 0;
+    return bestScore;
+};
+getBestScore();
 
 function fall(){
     if (!canStart){
@@ -46,7 +49,6 @@ let newTowers;
 let moveTower;
 let fallInterval;
 
-
 function startGame(){
     if(canStart){
     i = 0;
@@ -59,6 +61,8 @@ function startGame(){
     document.getElementById("score").style.display = "none";
     document.getElementById("hiddenScore1").style.display = "block";
     document.getElementById("hiddenScore2").style.display = "block";
+
+    document.getElementById("hiddenScorePoints2").textContent = getBestScore();
 }}
 
 function gameOver(){
@@ -68,14 +72,18 @@ function gameOver(){
     height = 0;
     refreshHeight();
     bird.style.rotate = "0deg";
-    window.alert(`Your score is ${getFinalScore()}`);
-    if(score > bestScore){
-        localStorage.setItem("bestScore", getFinalScore());
-            bestScore = localStorage.getItem("bestScore");
-    }
-    score=0;
-    document.getElementById("bestScorePoint").textContent = bestScore;
 
+    const final = getFinalScore();
+    window.alert(`Your score is ${final}`);
+
+    if(final > getBestScore()){
+        bestScore = final;
+        localStorage.setItem("bestScore", String(bestScore));
+    }
+
+    document.getElementById("bestScorePoint").textContent = getBestScore();
+
+    score=0;
 
     canStart = true;
     button.style.display = "block";
@@ -89,15 +97,12 @@ function removeTowers() {
   document.querySelectorAll('.tower').forEach(el => el.remove());
 }
 
-
 function refreshHeight(){
     if (bird) {
         bird.style.top = `${height}px`;
     }
 }
 refreshHeight();
-
-
 
 function newTower(){
     const theNewTower = document.createElement("div");
@@ -113,8 +118,6 @@ function newTower(){
     document.body.append(theNewTower);
 }
 
-
-
 function generateRandom(){
 let random = Math.floor(Math.random()*50)+25;
 return `${(random * -1)}%`;};
@@ -122,7 +125,6 @@ return `${(random * -1)}%`;};
 function getFinalScore(){
     return (Math.floor(score/66));
 }
-
 
 const towers = function getTowers(){
     const towers = document.querySelectorAll(".tower");
@@ -157,13 +159,7 @@ function checkCollision() {
         const middleRect = tower.querySelector('.middle').getBoundingClientRect();
         const lowerRect = tower.querySelector('.lower').getBoundingClientRect();
 
-        if (rectIntersect(birdRect, upperRect)) {
-            if (i === 0){
-                i++;
-                gameOver();
-            }
-        }
-        if(rectIntersect(birdRect, lowerRect)) {
+        if (rectIntersect(birdRect, upperRect) || rectIntersect(birdRect, lowerRect)) {
             if (i === 0){
                 i++;
                 gameOver();
@@ -171,16 +167,16 @@ function checkCollision() {
         }
 
         if (rectIntersect(birdRect, middleRect)) {
+            
             score++;
-            document.getElementById("hiddenScorePoints1").textContent = getFinalScore();
-            getBestScore();
-            if(bestScore < score){
-                bestScore++;
-                getBestScore();
-                localStorage.setItem("bestScore", bestScore);
+            const displayed = getFinalScore();
+            document.getElementById("hiddenScorePoints1").textContent = displayed;
+
+            if(displayed > getBestScore()){
+                bestScore = displayed;
+                localStorage.setItem("bestScore", String(bestScore));
                 document.getElementById("hiddenScorePoints2").textContent = bestScore;
             }
-
         }
     });
 }
