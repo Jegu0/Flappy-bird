@@ -17,8 +17,7 @@ else{
 
 function fall(){
     if (!canStart){
-        height += 50;
-        setTimeout(fall, 1000);
+        height += 1;
         refreshHeight();
         bird.style.rotate = "30deg";
     }
@@ -28,12 +27,43 @@ function fall(){
 };
 function jump(){
     if(!canStart){
-    height -= 50;
-    refreshHeight();
-    bird.style.rotate = "-30deg";
+    clearInterval(fallInterval);
+    const jumpInterval = setInterval(() => {
+            height -= 1.5;
+            refreshHeight();
+            bird.style.rotate = "-30deg";
+        }, 10);
+    setTimeout(() => {
+        clearInterval(jumpInterval);
+        clearInterval(fallInterval);
+        fallInterval = setInterval(fall, 10);
+    }, 400);
     }
 };
+
+let newTowers;
+let moveTower;
+let fallInterval;
+
+
+function startGame(){
+    if(canStart){
+    canStart = false;
+    //newTowers = setInterval(newTower, 1000);
+    //moveTower = setInterval(moveTowers, 2000);
+    fallInterval = setInterval(fall, 10);
+    bird.addEventListener("keydown", jump);
+    button.style.display = "none";
+    document.getElementById("score").style.display = "none";
+    document.getElementById("hiddenScore1").style.display = "block";
+    document.getElementById("hiddenScore2").style.display = "block";
+}
+}
+
 function gameOver(){
+    clearInterval(newTowers);
+    clearInterval(moveTower);
+    clearInterval(fallInterval);
     height = 0;
     window.alert(`Your score is ${score}`);
     localStorage.setItem("score", score);
@@ -61,19 +91,6 @@ refreshHeight();
 
 
 
-function startGame(){
-    if(canStart){
-    canStart = false;
-    fall();
-    /* setTimeout(newTower, 1000);
-    setTimeout(moveTowers, 2000); */
-    document.addEventListener("keydown", jump);
-    button.style.display = "none";
-    document.getElementById("score").style.display = "none";
-    document.getElementById("hiddenScore1").style.display = "block";
-    document.getElementById("hiddenScore2").style.display = "block";
-}
-}
 
 
 const towerStructure = 
@@ -85,7 +102,7 @@ const towerStructure =
         </div>
         `
 
-
+/*
 let tower = 78;
 function negate(){
     tower *= -1;
@@ -101,29 +118,25 @@ negate();};
 
 
 
-/* function newTower(){
+function newTower(){
     document.querySelector("body").innerHTML += towerStructure;
     generateRandom();
-    const lastTower = document.querySelector("body").lastChild;
-    lastTower.style.top = tower;
-    setTimeout(newTower, 2000);
-}; */
+};
 
 
 
-/* function getTowers(){
+const towers = function getTowers(){
     const towers = document.querySelectorAll(".tower");
     return towers;
 }
 
 function moveTowers(){
-    const towers = getTowers();
+    const towers = towers();
     towers.forEach((el) => {
         const current = parseInt(el.style.right, 10) || 0;
         el.style.right = (current + 300) + "px";
     });
 
 
-    setTimeout(moveTowers, 2000);
 
-}; */
+};*/
