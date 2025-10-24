@@ -12,7 +12,9 @@ if (localStorage.getItem("bestScore") === null) {
     localStorage.setItem("bestScore", 0);
 }
 bestScore = localStorage.getItem("bestScore");
-
+function getBestScore(){
+    bestScore = localStorage.getItem("bestScore");
+};getBestScore();
 
 function fall(){
     if (!canStart){
@@ -47,6 +49,7 @@ let fallInterval;
 
 function startGame(){
     if(canStart){
+    i = 0;
     setTimeout(()=>{canStart = false;}, 1)
     newTower();
     newTowers = setInterval(newTower, 3000);
@@ -56,7 +59,6 @@ function startGame(){
     document.getElementById("score").style.display = "none";
     document.getElementById("hiddenScore1").style.display = "block";
     document.getElementById("hiddenScore2").style.display = "block";
-    update();
 }}
 
 function gameOver(){
@@ -64,10 +66,11 @@ function gameOver(){
     clearInterval(moveTower);
     clearInterval(fallInterval);
     height = 0;
-    window.alert(`Your score is ${score}`);
-    localStorage.setItem("score", score);
+    refreshHeight();
+    bird.style.rotate = "0deg";
+    window.alert(`Your score is ${getFinalScore()}`);
     if(score > bestScore){
-        localStorage.setItem("bestScore", score);
+        localStorage.setItem("bestScore", getFinalScore());
             bestScore = localStorage.getItem("bestScore");
     }
     score=0;
@@ -87,9 +90,6 @@ function removeTowers() {
 }
 
 
-
-
-
 function refreshHeight(){
     if (bird) {
         bird.style.top = `${height}px`;
@@ -102,24 +102,26 @@ refreshHeight();
 function newTower(){
     const theNewTower = document.createElement("div");
     theNewTower.classList.add("tower");
-    theNewTower.innerHTML ='<div class="upper"></div><div class="middle"></div><div class="lower"></div>';
+    theNewTower.innerHTML =`
+    <div class="upper"></div>
+    <div class="middle"></div>
+    <div class="lower"></div>`;
     theNewTower.style.zIndex = 2;
 
-    theNewTower.style.top = `${generateRandom()}%`;
+    theNewTower.style.top = generateRandom();
     
     document.body.append(theNewTower);
 }
 
 
-// legteteje: -78%
-// legalja: -22%
-
 
 function generateRandom(){
-let random = Math.floor(Math.random()*56)+22;
-return (random * -1);};
+let random = Math.floor(Math.random()*50)+25;
+return `${(random * -1)}%`;};
 
-
+function getFinalScore(){
+    return (Math.floor(score/66));
+}
 
 
 const towers = function getTowers(){
@@ -145,7 +147,7 @@ const observer = new IntersectionObserver((entries) => {
 
 observer.observe(bird);
 
-
+let i=0;
 function checkCollision() {
     const birdRect = bird.getBoundingClientRect();
     const towers = document.querySelectorAll('.tower');
@@ -155,16 +157,35 @@ function checkCollision() {
         const middleRect = tower.querySelector('.middle').getBoundingClientRect();
         const lowerRect = tower.querySelector('.lower').getBoundingClientRect();
 
-        if (rectIntersect(birdRect, upperRect) || rectIntersect(birdRect, lowerRect)) {
-            setTimeout(gameOver, 100);
+        if (rectIntersect(birdRect, upperRect)) {
+            if (i === 0){
+                i++;
+                gameOver();
+            }
+        }
+        if(rectIntersect(birdRect, lowerRect)) {
+            if (i === 0){
+                i++;
+                gameOver();
+            }
         }
 
         if (rectIntersect(birdRect, middleRect)) {
             score++;
-            document.getElementById("hiddenScore1").textContent = score;
+            document.getElementById("hiddenScorePoints1").textContent = getFinalScore();
+            getBestScore();
+            if(bestScore < score){
+                bestScore++;
+                getBestScore();
+                localStorage.setItem("bestScore", bestScore);
+                document.getElementById("hiddenScorePoints2").textContent = bestScore;
+            }
+
         }
     });
 }
+getBestScore();
+document.getElementById("hiddenScorePoints2").textContent = bestScore;
 
 function rectIntersect(r1, r2) {
     return !(r2.left > r1.right || 
