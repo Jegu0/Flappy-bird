@@ -6,7 +6,7 @@ document.addEventListener("click", jump);
 let height = 0;
 let bestScore = 0;
 let score = 0;
-let canStart = true;
+let canStart = true;newTower();
 
 if (localStorage.getItem("bestScore") === null) {
     localStorage.setItem("bestScore", "0");
@@ -18,7 +18,7 @@ function getBestScore(){
     return bestScore;
 };
 getBestScore();
-
+document.getElementById("bestScorePoint").textContent = getBestScore();
 function fall(){
     if (!canStart){
         height += 1;
@@ -108,9 +108,9 @@ function newTower(){
     const theNewTower = document.createElement("div");
     theNewTower.classList.add("tower");
     theNewTower.innerHTML =`
-    <div class="upper"></div>
+    <div class="upper"><div class="rectangle" style="top: 40%;"></div></div>
     <div class="middle"></div>
-    <div class="lower"></div>`;
+    <div class="lower"><div class="rectangle"></div></div>`;
     theNewTower.style.zIndex = 2;
 
     theNewTower.style.top = generateRandom();
