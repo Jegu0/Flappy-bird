@@ -97,6 +97,7 @@ body{
 
 .tower{
     width: 75px;
+    right: 0px;
     height: 200vh;
     display: grid;
     grid-template-columns: 1fr;
@@ -105,10 +106,3 @@ body{
 }
 
 .upper, .lower{background: rgb(50, 88, 39);}
-.rectangle{
-    width: 100px;
-    height: 50px;
-    background: rgb(50, 88, 39);
-    position: absolute;
-    left: -13px;
-}
