@@ -25,9 +25,6 @@ function fall(){
         refreshHeight();
         bird.style.rotate = "30deg";
     }
-    else{
-        gameOver();
-    }
 };
 function jump(){
     if(!canStart){
@@ -48,6 +45,8 @@ function jump(){
 let newTowers;
 let moveTower;
 let fallInterval;
+let jumpInterval;
+let i = 0;
 
 function startGame(){
     if(canStart){
@@ -66,12 +65,12 @@ function startGame(){
 }}
 
 function gameOver(){
+    bird.style.rotate = "0deg";
     clearInterval(newTowers);
     clearInterval(moveTower);
     clearInterval(fallInterval);
     height = 0;
     refreshHeight();
-    bird.style.rotate = "0deg";
 
     const final = getFinalScore();
     window.alert(`Your score is ${final}`);
@@ -141,15 +140,17 @@ function moveTowers() {
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (!entry.isIntersecting) {
-      gameOver();
+    if (!entry.isIntersecting && i === 0) {
+    gameOver();
+    bird.style.rotate = "0deg";
+
+      i++;
     }
   });
 }, {});
 
 observer.observe(bird);
 
-let i=0;
 function checkCollision() {
     const birdRect = bird.getBoundingClientRect();
     const towers = document.querySelectorAll('.tower');
@@ -162,7 +163,8 @@ function checkCollision() {
         if (rectIntersect(birdRect, upperRect) || rectIntersect(birdRect, lowerRect)) {
             if (i === 0){
                 i++;
-                gameOver();
+                bird.style.rotate = "0deg";
+                setTimeout(gameOver, 200);
             }
         }
 
