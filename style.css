@@ -34,6 +34,7 @@ body{
     font-size: 18pt;
     text-align: center;
     color: #1b4150;
+    font-family: Minecraft, Verdana
 }
 #start:hover{
     zoom: 1.2;
@@ -59,6 +60,7 @@ body{
     left: 50%;
     bottom: 20%;
     transform: translateX(-50%);
+    font-family: Minecraft, Verdana;
 }
 .cim{
     font-weight: bold;
@@ -86,13 +88,14 @@ body{
     position: absolute;
     top: 20px;
     z-index: 100;
+    font-family: Minecraft, Verdana;
 }
 .hiddenScoreCim, .hiddenScorePoints{
     text-align: center;
     font-size: 16pt;
-    font-family: Arial, Helvetica, sans-serif;
     font-weight: 700;
     color: white;
+    font-family: Minecraft, Verdana;
 }
 
 .tower{
